@@ -22,6 +22,9 @@ def create_app():
     jwt.init_app(app)
     ma.init_app(app)
 
+    # Import all models so SQLAlchemy registers them
+    from app import models
+
     # Register Blueprints
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
 
