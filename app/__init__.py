@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 
 from app.config import Config
 from app.extensions import db, migrate, jwt, ma
-
+from app.routes.auth import auth_bp
 load_dotenv()
 
 
@@ -21,6 +21,9 @@ def create_app():
     migrate.init_app(app, db)
     jwt.init_app(app)
     ma.init_app(app)
+
+    # Register Blueprints
+    app.register_blueprint(auth_bp, url_prefix="/api/auth")
 
     @app.route("/")
     def home():
