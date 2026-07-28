@@ -1,10 +1,12 @@
+from marshmallow import validate
+
 from app.schemas import ma
 from app.models.category import Category
 
 
 class CategorySchema(ma.SQLAlchemySchema):
     """
-    Schema for Category objects.
+    Schema for serializing and deserializing Category objects.
     """
 
     class Meta:
@@ -13,7 +15,10 @@ class CategorySchema(ma.SQLAlchemySchema):
 
     category_id = ma.auto_field(dump_only=True)
 
-    category_name = ma.auto_field(required=True)
+    category_name = ma.auto_field(
+        required=True,
+        validate=validate.Length(min=3, max=50)
+    )
 
     description = ma.auto_field()
 
