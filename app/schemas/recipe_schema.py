@@ -36,7 +36,7 @@ class RecipeSchema(ma.SQLAlchemySchema):
 
     servings = ma.auto_field(required=True)
 
-    image = ma.auto_field()
+    image_url = ma.auto_field()
 
     created_at = ma.auto_field(dump_only=True)
 

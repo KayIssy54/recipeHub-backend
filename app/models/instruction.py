@@ -24,7 +24,7 @@ class Instruction(db.Model):
         nullable=False
     )
 
-    instruction = db.Column(
+    step_description = db.Column(
         db.Text,
         nullable=False
     )
