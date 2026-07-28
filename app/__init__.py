@@ -8,6 +8,7 @@ from app.routes.auth import auth_bp
 from app.routes.category_routes import category_bp
 from app.routes.recipe_routes import recipe_bp
 
+
 load_dotenv()
 
 
@@ -33,7 +34,7 @@ def create_app():
     app.register_blueprint(category_bp, url_prefix="/api/categories")
     app.register_blueprint(recipe_bp, url_prefix="/api/recipes")
 
-    
+
     @app.route("/")
     def home():
         return {
