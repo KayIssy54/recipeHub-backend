@@ -103,9 +103,7 @@ def create_recipe():
 
 @recipe_bp.put("/<int:recipe_id>")
 def update_recipe(recipe_id):
-    """
-    Update an existing recipe.
-    """
+    
 
     recipe = Recipe.query.get(recipe_id)
 
@@ -161,3 +159,21 @@ def update_recipe(recipe_id):
         "message": "Recipe updated successfully.",
         "recipe": recipe_schema.dump(recipe)
     }), 200
+
+@recipe_bp.delete("/<int:recipe_id>")
+def delete_recipe(recipe_id):
+    
+
+    recipe = Recipe.query.get(recipe_id)
+
+    if recipe is None:
+        return jsonify({
+            "error": "Recipe not found."
+        }), 404
+
+    db.session.delete(recipe)
+    db.session.commit()
+
+    return jsonify({
+        "message": "Recipe deleted successfully."
+    }), 200   
