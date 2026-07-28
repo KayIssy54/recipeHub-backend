@@ -6,7 +6,7 @@ from app.models.category import Category
 
 class CategorySchema(ma.SQLAlchemySchema):
     """
-    Schema for serializing and deserializing Category objects.
+    Schema for Category objects.
     """
 
     class Meta:
@@ -17,14 +17,11 @@ class CategorySchema(ma.SQLAlchemySchema):
 
     category_name = ma.auto_field(
         required=True,
-        validate=validate.Length(min=3, max=50)
+        validate=validate.Length(min=2, max=100)
     )
 
     description = ma.auto_field()
 
 
-# Single category
 category_schema = CategorySchema()
-
-# Multiple categories
 categories_schema = CategorySchema(many=True)

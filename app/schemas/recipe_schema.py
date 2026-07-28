@@ -1,12 +1,15 @@
-from marshmallow import validate
+from marshmallow import fields, validate
 
 from app.schemas import ma
 from app.models.recipe import Recipe
 
+from app.schemas.user_schema import UserSchema
+from app.schemas.category_schema import CategorySchema
+
 
 class RecipeSchema(ma.SQLAlchemySchema):
     """
-    Schema for serializing and deserializing Recipe objects.
+    Schema for Recipe objects.
     """
 
     class Meta:
@@ -30,15 +33,23 @@ class RecipeSchema(ma.SQLAlchemySchema):
 
     image_url = ma.auto_field()
 
-    user_id = ma.auto_field(required=True)
-
-    category_id = ma.auto_field(required=True)
-
     created_at = ma.auto_field(dump_only=True)
 
+    user_id = ma.auto_field(load_only=True)
 
-# Single recipe
+    category_id = ma.auto_field(load_only=True)
+
+    author = fields.Nested(
+        UserSchema,
+        attribute="user",
+        dump_only=True
+    )
+
+    category = fields.Nested(
+        CategorySchema,
+        dump_only=True
+    )
+
+
 recipe_schema = RecipeSchema()
-
-# Multiple recipes
 recipes_schema = RecipeSchema(many=True)
