@@ -100,3 +100,64 @@ def create_recipe():
         "message": "Recipe created successfully.",
         "recipe": recipe_schema.dump(recipe)
     }), 201
+
+@recipe_bp.put("/<int:recipe_id>")
+def update_recipe(recipe_id):
+    """
+    Update an existing recipe.
+    """
+
+    recipe = Recipe.query.get(recipe_id)
+
+    if recipe is None:
+        return jsonify({
+            "error": "Recipe not found."
+        }), 404
+
+    data = request.get_json()
+
+    if not data:
+        return jsonify({
+            "error": "Request body must be JSON."
+        }), 400
+
+    errors = recipe_schema.validate(data, partial=True)
+
+    if errors:
+        return jsonify(errors), 400
+
+    # Update only the fields that were sent
+    if "title" in data:
+        recipe.title = data["title"]
+
+    if "description" in data:
+        recipe.description = data["description"]
+
+    if "prep_time" in data:
+        recipe.prep_time = data["prep_time"]
+
+    if "cook_time" in data:
+        recipe.cook_time = data["cook_time"]
+
+    if "servings" in data:
+        recipe.servings = data["servings"]
+
+    if "image_url" in data:
+        recipe.image_url = data["image_url"]
+
+    if "category_id" in data:
+        category = Category.query.get(data["category_id"])
+
+        if category is None:
+            return jsonify({
+                "error": "Category not found."
+            }), 404
+
+        recipe.category_id = data["category_id"]
+
+    db.session.commit()
+
+    return jsonify({
+        "message": "Recipe updated successfully.",
+        "recipe": recipe_schema.dump(recipe)
+    }), 200
