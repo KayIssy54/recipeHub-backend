@@ -52,7 +52,7 @@ class Recipe(db.Model):
         nullable=False
     )
 
-    image = db.Column(
+    image_url = db.Column(
         db.String(255),
         nullable=True
     )
