@@ -2,9 +2,6 @@ from app.models import db
 
 
 class Category(db.Model):
-    """
-    Represents a recipe category.
-    """
 
     __tablename__ = "categories"
 

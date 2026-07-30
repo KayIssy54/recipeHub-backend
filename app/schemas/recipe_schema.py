@@ -31,9 +31,13 @@ class RecipeSchema(ma.SQLAlchemySchema):
     description = ma.auto_field(required=True)
 
     prep_time = ma.auto_field(required=True)
+    
+    prep_time_unit = ma.auto_field(required=True)
 
     cook_time = ma.auto_field(required=True)
 
+    cook_time_unit = ma.auto_field(required=True)
+    
     servings = ma.auto_field(required=True)
 
     image_url = ma.auto_field()
@@ -41,9 +45,20 @@ class RecipeSchema(ma.SQLAlchemySchema):
     created_at = ma.auto_field(dump_only=True)
 
     # Foreign keys (accepted on input only)
-    user_id = ma.auto_field(load_only=True)
+    user_id = ma.auto_field(dump_only=True)
 
     category_id = ma.auto_field(load_only=True)
+
+    ingredients = fields.List(
+        fields.Dict(),
+        load_only=True
+    )
+
+    instructions = fields.List(
+        fields.String(),
+        load_only=True
+    )
+     
 
     # Nested relationships
     author = fields.Nested(
@@ -63,9 +78,10 @@ class RecipeSchema(ma.SQLAlchemySchema):
         dump_only=True
     )
 
-    instructions = fields.Nested(
+    instructions_list= fields.Nested(
         InstructionSchema,
         many=True,
+        attribute="instructions",
         dump_only=True
     )
 

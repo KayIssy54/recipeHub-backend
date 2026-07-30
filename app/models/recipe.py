@@ -46,6 +46,18 @@ class Recipe(db.Model):
         db.Integer,
         nullable=False
     )
+    
+    prep_time_unit = db.Column(
+        db.String(20),
+        nullable=False,
+        default="minutes"
+    )
+    
+    cook_time_unit = db.Column(
+        db.String(20),
+        nullable=False,
+        default="minutes"
+    )
 
     servings = db.Column(
         db.Integer,
