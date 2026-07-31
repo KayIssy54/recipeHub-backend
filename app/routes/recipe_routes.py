@@ -152,6 +152,9 @@ def create_recipe():
   
 
     # Check if the category exists
+    print("RECEIVED DATA:", data)
+    print("RECEIVED CATEGORY ID:", data.get("category_id"))
+
     category = Category.query.get(data["category_id"])
 
     if category is None:
