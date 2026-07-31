@@ -157,7 +157,7 @@ with app.app_context():
         prep_time_unit="minutes",
         cook_time_unit="minutes",
         servings=6,
-        image_url="https://images.unsplash.com/photo-1604908176997-431ff0d8d0b2"
+        image_url="https://placehold.co/800x600/png?text=Chicken+Curry"
     )
 
     pancakes = Recipe(
